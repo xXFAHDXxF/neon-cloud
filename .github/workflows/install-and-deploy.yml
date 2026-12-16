@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -18,9 +16,6 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -77,6 +72,8 @@ jobs:
           npm ci
           npm run build
           test -s dist/index.html
+          # Publish the bundled Vite output as the Pages homepage.
+          cp dist/index.html index.html
 
       - name: Commit project files to main
         shell: bash
@@ -91,12 +88,3 @@ jobs:
           git diff --cached --quiet && { echo "No project file changes to commit."; exit 0; }
           git commit -m "Install NEON CLOUD modularized project"
           git push origin HEAD:main
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
