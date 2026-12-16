@@ -2,6 +2,9 @@ name: Install NEON CLOUD and deploy to GitHub Pages
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/install-and-deploy.yml'
 
 permissions:
   contents: write
