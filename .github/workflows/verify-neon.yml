@@ -1,0 +1,54 @@
+name: Verify NEON CLOUD project from archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verify-neon.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: /tmp/neon-project/package-lock.json
+      - name: Extract project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "enhance-website-ui-and-security (3).zip"
+          mkdir -p /tmp/neon-extract
+          unzip -q "enhance-website-ui-and-security (3).zip" -d /tmp/neon-extract
+          PROJECT="$(find /tmp/neon-extract -type d -name 'NEON-CLOUD-MODULARIZED' -print -quit)"
+          test -n "$PROJECT"
+          cp -a "$PROJECT" /tmp/neon-project
+          echo "PROJECT_DIR=/tmp/neon-project" >> "$GITHUB_ENV"
+          echo "=== vite.config.js ==="
+          sed -n '1,240p' /tmp/neon-project/vite.config.js
+          echo "=== index.html ==="
+          sed -n '1,160p' /tmp/neon-project/index.html
+          echo "=== firebase.json ==="
+          if [ -f /tmp/neon-project/firebase.json ]; then cat /tmp/neon-project/firebase.json; fi
+          echo "=== package scripts ==="
+          node -e "console.log(JSON.stringify(require('/tmp/neon-project/package.json').scripts,null,2))"
+          echo "=== workflow files in archive ==="
+          find /tmp/neon-project/.github/workflows -maxdepth 2 -type f -print 2>/dev/null || true
+      - name: Install dependencies
+        working-directory: /tmp/neon-project
+        run: npm ci
+      - name: Build with Vite and TypeScript
+        working-directory: /tmp/neon-project
+        run: npm run build
+      - name: Report build output
+        run: |
+          set -euo pipefail
+          test -d /tmp/neon-project/dist
+          echo "Build succeeded. dist contents:"
+          find /tmp/neon-project/dist -maxdepth 2 -type f -printf '%P (%s bytes)\n' | sort | head -n 200
