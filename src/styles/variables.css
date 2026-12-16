@@ -1,0 +1,71 @@
+/* متغيرات الهوية البصرية (الألوان، الخطوط، الظلال) — Neon Cloud */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@property --prism-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  /* Original Neon Cloud palette — deep obsidian + electric neon */
+  --bg: #040406;
+  --bg-2: #07070d;
+  --surface: rgba(11, 12, 20, 0.72);
+  --surface-strong: rgba(14, 15, 25, 0.9);
+  --surface-solid: #0c0d16;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f4f4f7;
+  --muted: #a1a1b2;
+  --faint: #6c6e82;
+  --cyan: #00f0ff;
+  --blue: #3b82f6;
+  --purple: #a855f7;
+  --pink: #ff2d95;
+  --green: #22e6a0;
+  --amber: #ffbf5c;
+  --danger: #ff4d6d;
+  --shadow-lg: 0 30px 90px -20px rgba(0, 0, 0, 0.75);
+  --shadow-md: 0 16px 46px -14px rgba(0, 0, 0, 0.55);
+  --grid-line: rgba(0, 240, 255, 0.08);
+  --grid-line-alt: rgba(168, 85, 247, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.032);
+  --input-bg-focus: rgba(255, 255, 255, 0.055);
+  --track-bg: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f4f6fc;
+  --bg-2: #ebf0fa;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(15, 23, 42, 0.04);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --muted: #52607a;
+  --faint: #7c89a0;
+  --cyan: #0284c7;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --pink: #db2777;
+  --green: #0d9f6e;
+  --amber: #c27803;
+  --danger: #e11d48;
+  --shadow-lg: 0 30px 80px -24px rgba(30, 41, 82, 0.22);
+  --shadow-md: 0 14px 36px -14px rgba(30, 41, 82, 0.14);
+  --grid-line: rgba(2, 132, 199, 0.09);
+  --grid-line-alt: rgba(124, 58, 237, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --input-bg-focus: #ffffff;
+  --track-bg: rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}

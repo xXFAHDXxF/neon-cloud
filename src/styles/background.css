@@ -1,0 +1,169 @@
+/* الخلفية الكونية المتحركة: البلازما، المدارات، الشبكة ثلاثية الأبعاد */
+/* ==========================================================================
+   COSMIC BACKGROUND — Volumetric beams, orbital rings, 3D horizon grid
+   ========================================================================== */
+.cosmos-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cosmos-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 10% 100%, rgba(0, 240, 255, 0.1), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 92% 85%, rgba(255, 45, 149, 0.1), transparent 65%);
+  transition: opacity 600ms ease, filter 600ms ease;
+}
+
+html.light .cosmos-vignette {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 58, 237, 0.12), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 10% 100%, rgba(2, 132, 199, 0.1), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 92% 85%, rgba(219, 39, 119, 0.09), transparent 65%);
+}
+
+/* Diagonal sweeping plasma ribbons (replaces static round orbs) */
+.plasma-beam {
+  position: absolute;
+  filter: blur(85px);
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transition: background 900ms ease, opacity 900ms ease;
+}
+html.light .plasma-beam {
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+
+.plasma-beam-1 {
+  width: 72vw;
+  max-width: 980px;
+  height: 220px;
+  top: -6%;
+  left: -18%;
+  transform: rotate(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.34), rgba(59, 130, 246, 0.28), transparent);
+  animation: beam-sweep-1 19s ease-in-out infinite alternate;
+}
+
+.plasma-beam-2 {
+  width: 68vw;
+  max-width: 920px;
+  height: 240px;
+  bottom: 4%;
+  right: -16%;
+  transform: rotate(-26deg);
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.34), rgba(255, 45, 149, 0.28), transparent);
+  animation: beam-sweep-2 23s ease-in-out infinite alternate;
+}
+
+.plasma-beam-3 {
+  width: 52vw;
+  max-width: 740px;
+  height: 180px;
+  top: 38%;
+  left: 24%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 45, 149, 0.16), rgba(0, 240, 255, 0.16), transparent);
+  animation: beam-sweep-3 27s ease-in-out infinite alternate;
+}
+
+/* Polarity shift when switching Auth mode to Register */
+.cosmos-layer[data-polarity="pink"] .plasma-beam-1 {
+  background: linear-gradient(90deg, transparent, rgba(255, 45, 149, 0.36), rgba(168, 85, 247, 0.3), transparent);
+}
+.cosmos-layer[data-polarity="pink"] .plasma-beam-2 {
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.32), rgba(59, 130, 246, 0.26), transparent);
+}
+
+@keyframes beam-sweep-1 {
+  0% { transform: translate3d(0, 0, 0) rotate(-22deg) scaleX(1); opacity: 0.7; }
+  100% { transform: translate3d(8%, 14%, 0) rotate(-14deg) scaleX(1.14); opacity: 0.95; }
+}
+@keyframes beam-sweep-2 {
+  0% { transform: translate3d(0, 0, 0) rotate(-26deg) scaleX(1); opacity: 0.68; }
+  100% { transform: translate3d(-10%, -12%, 0) rotate(-18deg) scaleX(1.16); opacity: 0.92; }
+}
+@keyframes beam-sweep-3 {
+  0% { transform: translate3d(-6%, 0, 0) rotate(18deg); opacity: 0.45; }
+  100% { transform: translate3d(8%, -10%, 0) rotate(28deg); opacity: 0.75; }
+}
+
+/* 3D perspective scrolling floor grid */
+.horizon-stage {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 44vh;
+  perspective: 620px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+}
+.horizon-grid {
+  position: absolute;
+  inset: -40% -30% -10% -30%;
+  transform: rotateX(68deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-alt) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-glide 16s linear infinite;
+}
+@keyframes grid-glide {
+  from { background-position: 0 0; }
+  to { background-position: 0 64px; }
+}
+
+/* Rotating geometric orbital rings */
+.orbit-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1150px, 130vw);
+  height: min(1150px, 130vw);
+  transform: translate(-50%, -50%);
+  opacity: 0.42;
+  transition: opacity 700ms ease;
+}
+html.light .orbit-svg {
+  opacity: 0.24;
+}
+.orbit-cw {
+  transform-origin: 500px 500px;
+  animation: spin-cw 90s linear infinite;
+}
+.orbit-ccw {
+  transform-origin: 500px 500px;
+  animation: spin-ccw 64s linear infinite;
+}
+.orbit-fast {
+  transform-origin: 500px 500px;
+  animation: spin-cw 36s linear infinite;
+}
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+
+/* Subtle dot matrix */
+.dot-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+}
+html.light .dot-matrix {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+}
+
+/* ==========================================================================
+   PRISM VAULT SURFACES & SHAPES
+   ========================================================================== */

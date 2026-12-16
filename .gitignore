@@ -1,0 +1,27 @@
+# Dependencies and build output (recreated by GitHub Actions / npm ci)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Firebase local artifacts
+firebase-debug.log
+.firebase/
+
+# Delivery artifacts (not part of the source that gets uploaded to GitHub)
+NEON-CLOUD-MODULARIZED.zip
+NEON-CLOUD-MODULARIZED/
+qa-harness.*
+qa/

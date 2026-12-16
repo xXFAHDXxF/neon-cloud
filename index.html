@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040406" />
+    <meta name="description" content="Neon Cloud — البوابة السحابية الآمنة لإدارة الوصول والمفاتيح والمنصة التعليمية." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2300f0ff'/%3E%3Cstop offset='.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ff2d95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5' fill='%2307070d' stroke='url(%23g)' stroke-width='3'/%3E%3Cpolygon points='32,14 47,23 47,41 32,50 17,41 17,23' fill='none' stroke='url(%23g)' stroke-width='1.5' opacity='.5'/%3E%3Cpath d='m35 19-9 14h6l-3 12 10-15h-6l2-11Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+    <title>Neon Cloud — البوابة السحابية الآمنة</title>
+    <style>html:not(.light) body{background:#040406}body{margin:0}</style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot-splash" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#040406;color:#f4f4f7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding:24px;text-align:center">
+        <div style="max-width:440px">
+          <div style="width:68px;height:68px;margin:0 auto 18px;display:grid;place-items:center;position:relative">
+            <svg viewBox="0 0 64 64" width="68" height="68" aria-hidden="true">
+              <defs>
+                <linearGradient id="bootG" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#00f0ff"/>
+                  <stop offset="0.5" stop-color="#a855f7"/>
+                  <stop offset="1" stop-color="#ff2d95"/>
+                </linearGradient>
+              </defs>
+              <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="rgba(168,85,247,0.08)" stroke="url(#bootG)" stroke-width="2.5"/>
+              <path d="m35 19-9 14h6l-3 12 10-15h-6l2-11Z" fill="url(#bootG)"/>
+            </svg>
+          </div>
+          <div style="font-weight:900;font-size:20px;letter-spacing:0.06em" dir="ltr">NEON <span style="color:#00f0ff">CLOUD</span></div>
+          <p style="color:#9ca3b4;font-size:13px;line-height:1.9;margin:8px 0 0">جارٍ تهيئة البوابة السحابية...</p>
+          <div id="boot-hint" style="display:none;margin-top:20px;border:1px solid rgba(255,191,92,.28);background:rgba(255,191,92,.07);color:#ffcf7a;border-radius:14px;padding:14px 16px;text-align:right;font-size:12.5px;line-height:1.95">
+            <strong style="display:block;margin-bottom:4px">تعذّر تشغيل نسخة التطوير مباشرة</strong>
+            افتح ملف <bdi dir="ltr" style="display:inline-block;background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px;font-family:monospace">neon-cloud.html</bdi> الجاهز (ملف واحد كامل)، أو شغّل
+            <bdi dir="ltr" style="display:inline-block;background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px;font-family:monospace">npm run dev</bdi>
+            للتطوير، أو افتح رابط الموقع المنشور.
+            <span id="boot-error" style="display:block;margin-top:8px;color:#ff8fa3;font-size:11px;word-break:break-word"></span>
+          </div>
+          <noscript>
+            <p style="margin-top:18px;border:1px solid rgba(255,92,114,.3);background:rgba(255,92,114,.08);color:#ff8fa3;border-radius:12px;padding:12px;font-size:13px">JavaScript معطّل في المتصفح. فعّله ثم أعد تحميل الصفحة.</p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var reveal = function () {
+          var splash = document.getElementById("boot-splash");
+          var hint = document.getElementById("boot-hint");
+          if (splash && hint) hint.style.display = "block";
+        };
+        // Wait briefly so the bundled single-file HTML mounts React cleanly without flashing a warning.
+        window.setTimeout(reveal, window.location.protocol === "file:" ? 1800 : 3500);
+        var showError = function (message) {
+          var splash = document.getElementById("boot-splash");
+          if (!splash) return;
+          var hint = document.getElementById("boot-hint");
+          var target = document.getElementById("boot-error");
+          if (hint) hint.style.display = "block";
+          if (target && message) target.textContent = "تفاصيل تقنية: " + message;
+        };
+        window.addEventListener("error", function (event) {
+          showError(event.message && String(event.message).slice(0, 180));
+        });
+        window.addEventListener("unhandledrejection", function (event) {
+          var reason = event.reason;
+          showError(reason && reason.message ? String(reason.message).slice(0, 180) : "");
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
