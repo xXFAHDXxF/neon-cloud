@@ -1,0 +1,38 @@
+name: Inspect uploaded project archive
+
+on:
+  push:
+    paths:
+      - "enhance-website-ui-and-security (3).zip"
+      - ".github/workflows/inspect-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and inspect archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/neon-archive
+          unzip -q "enhance-website-ui-and-security (3).zip" -d /tmp/neon-archive
+          echo "=== ARCHIVE FILES ==="
+          find /tmp/neon-archive -maxdepth 5 -type f -printf '%P\n' | sort | head -n 500
+          ROOT="$(find /tmp/neon-archive -type d -name 'NEON-CLOUD-MODULARIZED' -print -quit)"
+          if [ -z "$ROOT" ]; then
+            echo "::error::NEON-CLOUD-MODULARIZED directory not found"
+            exit 1
+          fi
+          echo "=== PROJECT ROOT ==="
+          echo "$ROOT"
+          echo "=== PACKAGE.JSON ==="
+          if [ -f "$ROOT/package.json" ]; then cat "$ROOT/package.json"; else echo "NO package.json at project root"; fi
+          echo "=== VITE CONFIGS ==="
+          find "$ROOT" -maxdepth 2 -type f \( -iname 'vite.config.*' -o -name 'index.html' -o -name 'package-lock.json' -o -name 'pnpm-lock.yaml' -o -name 'yarn.lock' \) -print
+          echo "=== SIZE SUMMARY ==="
+          du -sh "$ROOT"
